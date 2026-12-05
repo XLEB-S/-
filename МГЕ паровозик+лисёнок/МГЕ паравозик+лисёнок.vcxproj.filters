@@ -21,23 +21,20 @@
     <ClCompile Include="Дзікае паляванне караля Стаха.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="ALOWS.cpp">
+    <ClCompile Include="Каласы пад сярпом тваім.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="OAIP.cpp">
+    <ClCompile Include="Ладдзя Роспачы.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="KAR.cpp">
+    <ClCompile Include="Чорны замак Альшанскі.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="LINAL.cpp">
+    <ClCompile Include="Хрыстос прызямліўся ў Гародні.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="gamedata.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="moduls.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>

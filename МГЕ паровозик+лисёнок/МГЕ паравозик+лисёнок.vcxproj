@@ -24,6 +24,7 @@
     <ProjectGuid>{64a988fe-7ba2-4504-86a2-3606e8d73a17}</ProjectGuid>
     <RootNamespace>BSTUclicker</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>МГЕ паравозик+лисёнок</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -147,15 +148,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ALOWS.cpp" />
-    <ClCompile Include="KAR.cpp" />
-    <ClCompile Include="LINAL.cpp" />
+    <ClCompile Include="Каласы пад сярпом тваім.cpp" />
+    <ClCompile Include="Чорны замак Альшанскі.cpp" />
+    <ClCompile Include="Хрыстос прызямліўся ў Гародні.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="OAIP.cpp" />
+    <ClCompile Include="Ладдзя Роспачы.cpp" />
     <ClCompile Include="Дзікае паляванне караля Стаха.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="gamedata.h" />
     <ClInclude Include="moduls.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
