@@ -1,2 +1,43 @@
 #include "moduls.h"
-void runKhrystosGarodnya(sf::RenderWindow& window, GameData& data) {}
+
+
+
+
+void runKhrystosGarodnya(sf::RenderWindow& window, GameData& data) {
+		std::vector<StoryScene> scenes = {
+			{
+				"g1.jpg",
+				L"Юрась братчык - валанцуга",
+				L"Насніце каб ён раксказаў усім, пра праўду",
+				sf::FloatRect(490.f, 250.f, 90.f, 210.f)
+			},
+			{
+				"g2.jpg",
+				L"Герб Гродна",
+				L"Знак горада - арэны, дзе хлусня і свабода сусірэнуцца тварам да твару",
+				sf::FloatRect(650.f, 180.f, 50.f, 80.f)
+			},
+			{
+				"g3.jpg",
+				L"Старая кніга ля вогнішча",
+				L"Знойдзена памяць і надзея сярод ночы ",
+				sf::FloatRect(550.f, 440.f, 110.f, 50.f)
+			},
+			{
+				"g4.jpg",
+				L"Сцяг з вершнікам",
+				L"Сімвал улады і сілавой пагрозы усей місіі",
+				sf::FloatRect(650.f, 240.f, 120.f, 278.f)
+			}
+		};
+
+		runStoryEngine(
+			window,
+			L"ХРЫСТОС ПРЫЗЯМЛІУСЯ У ГАРОДНЕ",
+			scenes,
+			L"ПАДМАН МОЖА БЫТЬ ЧУЖЫМ, АЛЕ ПРАУДА - ЗАУСЕДЫ ТВАЯ",
+			L"Знойдзены уласны шлях - адзінота перад абліччам улады і прыняцце свайго лесу.\nНацісніце ESC, каб вярнуцца ў галоўнае меню.",
+			data.stakhSolved,
+			"g5.jpg"
+		);
+	}
