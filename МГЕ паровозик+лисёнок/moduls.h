@@ -11,6 +11,7 @@ struct GameData {
 	bool garodnyaSolved = false; // Хрыстос прызямліўся ў Гародні
 };
 
+// Сцена квеста
 struct StoryScene {
 	std::string imageFile;
 	std::wstring title;
@@ -18,6 +19,7 @@ struct StoryScene {
 	sf::FloatRect targetZone;
 };
 
+// Движок сцен
 inline void runStoryEngine(
 	sf::RenderWindow& window,
 	const std::wstring& headerTitle,
@@ -30,6 +32,7 @@ inline void runStoryEngine(
 	sf::Font font;
 	font.loadFromFile("Montserrat.ttf");
 
+	// Цвета
 	sf::Color bgColor(24, 18, 16);
 	sf::Color frameBgColor(42, 32, 28);
 	sf::Color outlineNormal(184, 138, 68);
@@ -38,6 +41,7 @@ inline void runStoryEngine(
 
 	int currentScene = 0;
 
+	// Загрузка картинок сцен
 	std::vector<sf::Texture> textures(scenes.size());
 	std::vector<bool> hasTexture(scenes.size(), false);
 	for (size_t i = 0; i < scenes.size(); ++i) {
@@ -46,6 +50,7 @@ inline void runStoryEngine(
 		}
 	}
 
+	// Финальная картинка
 	sf::Texture finalTexture;
 	bool hasFinalTexture = (!finalImageFile.empty() && finalTexture.loadFromFile(finalImageFile));
 
@@ -60,20 +65,20 @@ inline void runStoryEngine(
 	sf::Text txtSceneTitle(L"", font, 20);
 	txtSceneTitle.setFillColor(textColor);
 
+	// Рамка под картинку
 	sf::RectangleShape photoFrame(sf::Vector2f(760.f, 400.f));
 	photoFrame.setPosition(120.f, 120.f);
 	photoFrame.setFillColor(frameBgColor);
 	photoFrame.setOutlineThickness(3.f);
 	photoFrame.setOutlineColor(outlineNormal);
 
-	sf::RectangleShape clickZoneBox;
-	clickZoneBox.setOutlineThickness(2.f);
-
 	sf::Text txtStory(L"", font, 17);
 	txtStory.setFillColor(textColor);
 
-	sf::Text txtControls(L"", font, 15);
+	// Подсказка внизу
+	sf::Text txtControls(L"ESC — выхад у меню", font, 15);
 	txtControls.setFillColor(outlineNormal);
+	txtControls.setPosition(500.f - txtControls.getGlobalBounds().width / 2.f, 745.f);
 
 	while (window.isOpen()) {
 		sf::Event event;
@@ -84,9 +89,11 @@ inline void runStoryEngine(
 				window.close();
 				return;
 			}
+			// Выход в меню
 			if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
 				return;
 			}
+			// Проверка клика по нужной зоне
 			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
 				if (!isSolvedFlag && scenes[currentScene].targetZone.contains(cursorPos)) {
 					if (currentScene < static_cast<int>(scenes.size()) - 1) {
@@ -98,13 +105,6 @@ inline void runStoryEngine(
 				}
 			}
 		}
-
-		// Вывод текущих координат курсора внизу для точной настройки
-		std::wstring debugCoords = L"Курсор: X = " + std::to_wstring(static_cast<int>(cursorPos.x))
-			+ L", Y = " + std::to_wstring(static_cast<int>(cursorPos.y))
-			+ L"  |  ESC — выхад у меню";
-		txtControls.setString(debugCoords);
-		txtControls.setPosition(500.f - txtControls.getGlobalBounds().width / 2.f, 745.f);
 
 		window.clear(bgColor);
 		window.draw(txtHeader);
@@ -121,19 +121,6 @@ inline void runStoryEngine(
 				photoSprite.setScale(760.f / texSize.x, 400.f / texSize.y);
 				window.draw(photoSprite);
 			}
-
-			clickZoneBox.setPosition(scenes[currentScene].targetZone.left, scenes[currentScene].targetZone.top);
-			clickZoneBox.setSize(sf::Vector2f(scenes[currentScene].targetZone.width, scenes[currentScene].targetZone.height));
-
-			if (scenes[currentScene].targetZone.contains(cursorPos)) {
-				clickZoneBox.setOutlineColor(outlineHover);
-				clickZoneBox.setFillColor(sf::Color(245, 200, 100, 70));
-			}
-			else {
-				clickZoneBox.setOutlineColor(sf::Color(245, 200, 100, 140));
-				clickZoneBox.setFillColor(sf::Color(245, 200, 100, 25));
-			}
-			window.draw(clickZoneBox);
 
 			txtStory.setString(scenes[currentScene].storyText);
 			txtStory.setPosition(500.f - txtStory.getGlobalBounds().width / 2.f, 555.f);
@@ -161,6 +148,7 @@ inline void runStoryEngine(
 	}
 }
 
+// Функции модулей
 void runDzikayePalyavanne(sf::RenderWindow& window, GameData& data);
 void runChornyZamak(sf::RenderWindow& window, GameData& data);
 void runKalasy(sf::RenderWindow& window, GameData& data);

@@ -37,7 +37,7 @@ void runKhrystosGarodnya(sf::RenderWindow& window, GameData& data) {
 			scenes,
 			L"ПАДМАН МОЖА БЫТЬ ЧУЖЫМ, АЛЕ ПРАУДА - ЗАУСЕДЫ ТВАЯ",
 			L"Знойдзены уласны шлях - адзінота перад абліччам улады і прыняцце свайго лесу.\nНацісніце ESC, каб вярнуцца ў галоўнае меню.",
-			data.stakhSolved,
+			data.garodnyaSolved,
 			"g5.jpg"
 		);
 	}
